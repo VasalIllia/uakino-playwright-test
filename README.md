@@ -22,11 +22,11 @@
 
 ## Трейсинг (Playwright Tracing)
 
-Для запису кроків виконання тесту розкоментуйте `[SetUp]` та `[TearDown]` у `UAKinoTests/HomePageTracingTest.cs`.
+Тести в `UAKinoTests/HomePageTest.cs` автоматично записують окремий трейс для кожного сценарію.
 
-Після запуску архів збережеться у `PageTested/playwright-traces/`. Переглянути його можна командою:
+Після запуску архів збережеться у `PagesTested/playwright-traces/`. Переглянути його можна командою:
 ```powershell
-pwsh bin/Debug/net10.0/playwright.ps1 show-trace PageTested/playwright-traces/HomePageTracingTest.VisibleFilmBanner.zip
+pwsh bin/Debug/net10.0/playwright.ps1 show-trace PagesTested/playwright-traces/UAKino.UiTests.UAKinoTests.HomePageTest.HomePageShowsNavigationContentAndFooter.zip
 ```
 *(Або перетягнути `.zip` файл на [trace.playwright.dev](https://playwright.dev)).*
 
