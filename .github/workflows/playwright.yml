@@ -17,7 +17,7 @@ jobs:
       - name: Build & Install
         run: dotnet build
       - name: Ensure browsers are installed
-        run: pwsh bin/Debug/net10.0/playwright.ps1 install --with-deps
+        run: pwsh bin/Debug/net10.0/playwright.ps1 install --with-deps chromium
       - name: Run your tests
         env:
           PROXY_SERVER: ${{ secrets.PROXY_SERVER }}
