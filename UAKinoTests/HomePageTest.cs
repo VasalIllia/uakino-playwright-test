@@ -61,7 +61,7 @@ public class HomePageTest : PageTest
     }
 
     [Test]
-    public async Task CurrentSeriesCarouselShowsNextTitle()
+    public async Task CurrentSeriesCarouelShowsNextTitle()
     {
         var home = new HomePage(Page);
         await home.GotoAsync();
@@ -89,5 +89,15 @@ public class HomePageTest : PageTest
         await Expect(results.Heading).ToBeVisibleAsync();
         await Expect(results.Heading).ToHaveTextAsync("Пошук по сайту");
         await Expect(matchingTitle).ToBeVisibleAsync();
+    }
+    [Test]
+    public async Task TrillerIsVisible()
+    {
+        await Page.GotoAsync("https://uakino.best/ua/");
+        await Page.GetByRole(AriaRole.Link, new() { Name = "ФІЛЬМИ", Exact = true }).HoverAsync();
+        await Page.GetByRole(AriaRole.Link, new() { Name = "Трилери" }).First.ClickAsync();
+        
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Всі фільми" })).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Heading)).ToContainTextAsync("Дивитися Трилери онлайн українською мовою в HD якості");
     }
 }
